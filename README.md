@@ -57,3 +57,13 @@ git commit -m "Build ClearRate currency converter"
 `git init` starts local tracking. `git status` shows the working tree. `git add .` stages project files; `.gitignore` excludes `.env`, virtual environments, logs and temp files. `git commit` saves a local snapshot.
 
 For the assignment, create the GitHub repository named `CurrencyConversion`, connect it as `origin`, rename the branch to `main`, then push. Create `currency-feature`, make and commit an improvement, push that branch, and open/review/merge a pull request. To synchronize later, run `git checkout main` and `git pull origin main`. Explain each command before running it. Do not push or merge without explicit confirmation.
+
+
+
+
+
+## Currency Conversion Features
+
+- Converts INR to USD, EUR and GBP.
+- Converts USD, EUR and GBP to INR.
+- Supports predefined and live exchange rates.
