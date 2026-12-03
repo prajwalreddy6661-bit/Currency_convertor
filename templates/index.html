@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <meta name="description" content="A simple, polished currency converter for INR, USD, EUR and GBP." />
+    <title>ClearRate — Currency Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="ClearRate home"><span class="brand-mark">↗</span><span>clear<span class="brand-light">rate</span></span></a>
+      <nav class="nav-links" aria-label="Main navigation"><a href="#converter">Converter</a><a href="#currencies">Currencies</a><a href="#about">About</a></nav>
+      <a class="top-cta" href="#converter">Start converting <span>↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero page-width">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> YOUR MONEY, IN PERSPECTIVE</div>
+          <h1>Make every<br /><span>exchange clear.</span></h1>
+          <p>Convert with confidence. Check a rate, compare currencies, and get on with what matters.</p>
+          <a class="text-link" href="#converter">Explore the converter <span>↓</span></a>
+        </div>
+        <div class="hero-art" aria-label="Illustration of global currency exchange">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="coin coin-eur">€</div><div class="coin coin-usd">$</div><div class="coin coin-inr">₹</div>
+          <div class="exchange-core"><span>↗</span><small>GLOBAL<br />EXCHANGE</small></div>
+          <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span>
+        </div>
+      </section>
+
+      <section class="converter-section page-width" id="converter">
+        <div class="section-heading"><div><span class="section-kicker">THE CONVERTER</span><h2>Find your rate</h2></div><span class="secure-note"><span>●</span> Private &amp; secure</span></div>
+        <div class="converter-card">
+          <div class="card-topline"><div><span class="status-pip"></span><span id="mode-caption">Sample rates</span></div><div class="mode-switch" role="group" aria-label="Rate mode"><button class="mode-button is-active" data-mode="sample" type="button">Sample</button><button class="mode-button" data-mode="live" type="button">Live</button></div></div>
+          <form id="conversion-form" novalidate>
+            <div class="field-grid">
+              <label class="currency-field"><span class="field-label">YOU SEND</span><div class="field-control"><span class="currency-symbol" id="from-symbol">₹</span><input id="amount" name="amount" type="number" min="0.01" step="any" value="1000" inputmode="decimal" aria-label="Amount to convert" required /><select id="from-currency" name="from" aria-label="Currency to convert from">{% for code, currency in currencies.items() %}<option value="{{ code }}" {% if code == 'INR' %}selected{% endif %}>{{ currency.flag }} {{ code }}</option>{% endfor %}</select></div></label>
+              <button class="swap-button" id="swap-button" type="button" aria-label="Swap currencies">⇄</button>
+              <label class="currency-field"><span class="field-label">THEY RECEIVE</span><div class="field-control"><span class="currency-symbol" id="to-symbol">$</span><input id="result-value" type="text" value="—" aria-label="Converted amount" readonly /><select id="to-currency" name="to" aria-label="Currency to convert to">{% for code, currency in currencies.items() %}<option value="{{ code }}" {% if code == 'USD' %}selected{% endif %}>{{ currency.flag }} {{ code }}</option>{% endfor %}</select></div></label>
+            </div>
+            <div class="form-meta"><span id="rate-hint">Indicative sample rate · not a market quote</span><span id="amount-error" class="error-message" role="alert"></span></div>
+            <button class="convert-button" id="convert-button" type="submit"><span class="button-label">Convert currency</span><span class="button-arrow">↗</span><span class="spinner" aria-hidden="true"></span></button>
+          </form>
+          <div class="result-panel" id="result-panel" aria-live="polite">
+            <div class="result-main"><div><span class="result-label">CONVERSION RESULT</span><p class="result-line"><span id="original-value">₹1,000.00</span> <span class="result-arrow">→</span></p></div><div class="result-total"><span class="result-label">YOU RECEIVE</span><strong id="result-total">$ —</strong></div></div>
+            <div class="result-details"><span>Rate <strong id="exchange-rate">—</strong></span><span>Source <strong id="rate-source">Sample rates</strong></span><span>Updated <strong id="rate-date">—</strong></span></div>
+          </div>
+        </div>
+        <div class="trust-row"><span>✓ No sign-up required</span><span>✓ Four popular currencies</span><span>✓ Rates stay on this device</span></div>
+      </section>
+
+      <section class="currencies-section page-width" id="currencies">
+        <div class="section-heading"><div><span class="section-kicker">SUPPORTED CURRENCIES</span><h2>Across four currencies</h2></div><p class="section-aside">A focused set for everyday international conversions.</p></div>
+        <div class="currency-grid">{% for code, currency in currencies.items() %}<article class="currency-card"><span class="currency-flag">{{ currency.flag }}</span><div><strong>{{ code }}</strong><span>{{ currency.name }}</span></div><span class="card-arrow">↗</span></article>{% endfor %}</div>
+      </section>
+
+      <section class="lower-grid page-width" id="about">
+        <article class="info-card"><span class="info-icon">⌁</span><span class="section-kicker">A NOTE ON RATES</span><h3>One number, a little context.</h3><p>Sample rates are fixed illustrative values for the demo. Live reference rates come from Exchange Rates API and may update on a schedule set by your plan. They are not guaranteed transaction prices.</p></article>
+        <article class="info-card history-card"><div class="history-title"><div><span class="section-kicker">THIS SESSION</span><h3>Recent conversions</h3></div><button id="clear-history" class="clear-button" type="button">Clear</button></div><div id="history-list" class="history-list"><p class="empty-history">Your recent conversions will appear here.</p></div></article>
+      </section>
+    </main>
+    <footer class="footer page-width"><a class="brand footer-brand" href="#top"><span class="brand-mark">↗</span><span>clear<span class="brand-light">rate</span></span></a><span>Built as a local learning project · Reference rates for information only</span><a href="#top" class="back-top">Back to top ↑</a></footer>
+  </body>
+</html>
